@@ -1,17 +1,35 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { WatchModel3D } from "@/components/DeviceModels3D";
 import { SplitText } from "@/components/reactbits/SplitText";
 import { ShinyText } from "@/components/reactbits/ShinyText";
 import { CountUp } from "@/components/reactbits/CountUp";
-import { GoldDustCanvas } from "@/components/reactbits/GoldDustCanvas";
 import { GradientBlinds } from "@/components/reactbits/GradientBlinds";
 
 export function HeroTriptych() {
   const { t, lang } = useLanguage();
+  const isMobile = useIsMobile(768);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const watchY = useSpring(useTransform(scrollYProgress, [0, 1], [0, -56]), {
+    stiffness: 120,
+    damping: 24,
+  });
+  const starY = useSpring(useTransform(scrollYProgress, [0, 1], [0, 44]), {
+    stiffness: 120,
+    damping: 24,
+  });
+  const copyY = useSpring(useTransform(scrollYProgress, [0, 1], [0, -24]), {
+    stiffness: 120,
+    damping: 24,
+  });
 
   const facts =
     lang === "ar"
@@ -36,7 +54,7 @@ export function HeroTriptych() {
           ];
 
   return (
-    <section className="az-hero" aria-labelledby="hero-h">
+    <section ref={heroRef} className="az-hero" aria-labelledby="hero-h">
       <GradientBlinds
         colors={["#fbfaf6", "#f2eee2", "#e8f0eb"]}
         angle={0.14}
@@ -45,34 +63,6 @@ export function HeroTriptych() {
         noise={0.024}
         distortAmount={0.22}
       />
-      <GoldDustCanvas density={48} />
-      {/* Subtle flowing desert sand dune contours */}
-      <svg
-        className="az-sand-dunes"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 640 C 320 560, 620 710, 960 620 C 1180 560, 1340 610, 1440 580"
-          stroke="#C49732"
-          strokeOpacity="0.2"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M0 690 C 360 610, 660 760, 1000 665 C 1220 605, 1360 655, 1440 630"
-          stroke="#C49732"
-          strokeOpacity="0.14"
-          strokeWidth="1"
-        />
-        <path
-          d="M0 740 C 400 660, 700 800, 1040 715 C 1240 660, 1380 700, 1440 680"
-          stroke="#092418"
-          strokeOpacity="0.08"
-          strokeWidth="1"
-        />
-      </svg>
 
       <div
         className="wrap"
@@ -83,6 +73,7 @@ export function HeroTriptych() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            style={isMobile ? undefined : { y: copyY }}
             className="az-hero__copy"
           >
             <div className="az-hero__ar" lang="ar">
@@ -113,8 +104,11 @@ export function HeroTriptych() {
                   />
                 </svg>
               </a>
-              <a className="az-btn az-btn--ghost az-btn--lg" href="#apercu">
-                {t.nav.overview}
+              <a
+                className="az-btn az-btn--ghost az-btn--lg"
+                href={isMobile ? "#zikiri" : "#apercu"}
+              >
+                {isMobile ? t.nav.zikiri : t.nav.overview}
               </a>
             </div>
           </motion.div>
@@ -123,11 +117,13 @@ export function HeroTriptych() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.55, delay: 0.08 }}
+            style={isMobile ? undefined : { y: watchY }}
             className="az-hero__stage"
           >
-            {/* Sacred Islamic 8-point Rub el Hizb star rotating softly behind the Three.js watch */}
+            {/* Sacred Islamic 8-point Rub el Hizb star counter-drifting on scroll */}
             <motion.div
               className="az-compass-bg"
+              style={{ y: starY }}
               animate={{ rotate: 360 }}
               transition={{ duration: 150, repeat: Infinity, ease: "linear" }}
               aria-hidden="true"

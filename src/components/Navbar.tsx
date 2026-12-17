@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { Lang } from "@/i18n/translations";
@@ -15,10 +16,10 @@ export function Navbar() {
           {t.skipLink}
         </a>
 
-        <a className="az-brand" href="#top">
+        <Link className="az-brand" href="/">
           <img
             className="az-brand__logo"
-            src="images/logo.png"
+            src="/images/logo.png"
             alt=""
             width={32}
             height={32}
@@ -27,13 +28,13 @@ export function Navbar() {
           <span className="az-brand__ar" lang="ar" aria-hidden="true">
             فَنُّ الذِّكْرِ
           </span>
-        </a>
+        </Link>
 
         <nav className="az-nav__links" aria-label={t.nav.menuLabel}>
-          <a href="#apercu">{t.nav.overview}</a>
-          <a href="#zikiri">{t.nav.zikiri}</a>
-          <a href="#montres">{t.nav.watches}</a>
-          <a href="#faq">{t.nav.faq}</a>
+          <a href="/#apercu">{t.nav.overview}</a>
+          <a href="/#zikiri">{t.nav.zikiri}</a>
+          <a href="/#montres">{t.nav.watches}</a>
+          <a href="/#faq">{t.nav.faq}</a>
         </nav>
 
         <div className="az-nav__right">
@@ -58,7 +59,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <a className="az-btn az-btn--gold" href="#telecharger">
+          <a className="az-btn az-btn--gold az-nav__cta" href="/#telecharger">
             {t.nav.cta}
           </a>
         </div>

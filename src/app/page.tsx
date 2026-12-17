@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
+import { ScrollProgressBar } from "@/components/ScrollChoreography";
 import { HeroTriptych } from "@/components/HeroTriptych";
 import { InteractiveWatchDemo } from "@/components/InteractiveWatchDemo";
 import {
@@ -12,27 +13,21 @@ import {
   FaqSection,
   FooterClosing,
 } from "@/components/Sections";
-import { ContactOnboardingModal } from "@/components/ContactOnboardingModal";
 
 export default function HomePage() {
-  const [contactOpen, setContactOpen] = useState(false);
-
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
+      <ScrollProgressBar />
       <main id="top">
         <HeroTriptych />
         <InteractiveWatchDemo />
         <ZikiriSection />
         <WatchesSection />
         <DownloadSection />
-        <FaqSection onOpenContact={() => setContactOpen(true)} />
+        <FaqSection />
       </main>
-      <FooterClosing onOpenContact={() => setContactOpen(true)} />
-      <ContactOnboardingModal
-        open={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      <FooterClosing />
     </MotionConfig>
   );
 }

@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { WatchModel3D } from "@/components/DeviceModels3D";
 import { GoldDustCanvas } from "@/components/reactbits/GoldDustCanvas";
 import { ShinyText } from "@/components/reactbits/ShinyText";
 import { SpotlightPanel } from "@/components/reactbits/SpotlightPanel";
+import { ParallaxLayer, ScrollReveal } from "@/components/ScrollChoreography";
 
 const ZIKR_PHRASES = [
   { latin: "SubhanAllah", ar: "سُبْحَانَ اللهِ" },
@@ -16,6 +18,7 @@ const ZIKR_PHRASES = [
 
 export function InteractiveWatchDemo() {
   const { t } = useLanguage();
+  const isMobile = useIsMobile(768);
   const [watchType, setWatchType] = useState<"galaxy" | "apple">("galaxy");
   const [tab, setTab] = useState<"prayer" | "zikr" | "wake">("zikr");
   const [count, setCount] = useState<number>(12);
@@ -47,31 +50,37 @@ export function InteractiveWatchDemo() {
     setPhraseIdx(0);
   };
 
+  if (isMobile) {
+    return null;
+  }
+
   return (
     <section
-      className="az-sec az-sec--forest az-bg-zellige-dark"
+      className="az-sec az-sec--forest az-bg-emerald az-desktop-only"
       id="apercu"
       aria-labelledby="apercu-h"
       style={{ overflow: "hidden" }}
     >
       <GoldDustCanvas density={58} darkSurface connectLines />
       <div className="wrap">
-        <div className="az-sec-head">
-          <div>
-            <div className="az-islamic-divider" lang="ar">
-              <ShinyText lang="ar" darkSurface speed={5.5}>
-                ذِكْرُ الله
-              </ShinyText>
+        <ScrollReveal>
+          <div className="az-sec-head">
+            <div>
+              <div className="az-islamic-divider" lang="ar">
+                <ShinyText lang="ar" darkSurface speed={5.5}>
+                  ذِكْرُ الله
+                </ShinyText>
+              </div>
+              <h2 id="apercu-h" className="az-h2">
+                {t.demo.h2} <span className="accent">{t.demo.h2Muted}</span>
+              </h2>
             </div>
-            <h2 id="apercu-h" className="az-h2">
-              {t.demo.h2} <span className="accent">{t.demo.h2Muted}</span>
-            </h2>
+            <p className="az-lead">{t.demo.lead}</p>
           </div>
-          <p className="az-lead">{t.demo.lead}</p>
-        </div>
+        </ScrollReveal>
 
         <div className="az-lab">
-          <div className="az-lab__watch">
+          <ParallaxLayer offsetY={24} className="az-lab__watch">
             <WatchModel3D
               mode="live"
               shape={watchType}
@@ -107,7 +116,7 @@ export function InteractiveWatchDemo() {
                 {t.demo.watchApple}
               </button>
             </div>
-          </div>
+          </ParallaxLayer>
 
           <SpotlightPanel
             className="az-lab__console"

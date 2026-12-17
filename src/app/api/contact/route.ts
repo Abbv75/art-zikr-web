@@ -5,8 +5,9 @@ interface ContactPayload {
   topic?: string;
   device?: string;
   name?: string;
-  email?: string;
   message?: string;
+  channel?: "whatsapp" | "phone" | "email";
+  contactValue?: string;
   lang?: string;
 }
 
@@ -25,20 +26,34 @@ export async function POST(req: Request) {
     const topic = (body.topic || "").trim();
     const device = (body.device || "").trim();
     const name = (body.name || "").trim();
-    const email = (body.email || "").trim();
     const message = (body.message || "").trim();
+    const channel = body.channel;
+    const contactValue = (body.contactValue || "").trim();
     const lang = (body.lang || "fr").trim();
 
-    if (!topic || !device || !name || !email || !message) {
+    if (!topic || !device || !name || !message || !channel || !contactValue) {
       return NextResponse.json(
-        { error: "Tous les champs requis doivent être remplis." },
+        { error: "Merci de compléter toutes les étapes avant d'envoyer." },
         { status: 400 }
       );
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (
+      channel === "email" &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactValue)
+    ) {
       return NextResponse.json(
-        { error: "Adresse email invalide." },
+        { error: "Veuillez saisir une adresse email valide." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      (channel === "whatsapp" || channel === "phone") &&
+      contactValue.replace(/\D/g, "").length < 6
+    ) {
+      return NextResponse.json(
+        { error: "Veuillez saisir un numéro de téléphone valide." },
         { status: 400 }
       );
     }
@@ -63,56 +78,73 @@ export async function POST(req: Request) {
       host,
       port,
       secure,
-      auth: {
-        user,
-        pass,
-      },
+      auth: { user, pass },
       tls:
         process.env.MAIL_ENCRYPTION === "tls"
           ? { rejectUnauthorized: false }
           : undefined,
     });
 
-    const subject = `[Art Zikr] ${topic} — ${name}`;
+    const channelLabel =
+      channel === "whatsapp"
+        ? "WhatsApp"
+        : channel === "phone"
+          ? "Téléphone"
+          : "Email";
+
+    const cleanDigits = contactValue.replace(/\D/g, "");
+    const contactHref =
+      channel === "email"
+        ? `mailto:${contactValue}`
+        : channel === "whatsapp"
+          ? `https://wa.me/${cleanDigits}`
+          : `tel:${contactValue.replace(/\s+/g, "")}`;
+
+    const subject = `[Art Zikr] ${topic} — ${name} (${channelLabel})`;
     const text = [
-      `Nouvelle demande Art Zikr (${lang.toUpperCase()})`,
+      `Nouveau message depuis Art Zikr (${lang.toUpperCase()})`,
       `----------------------------------------`,
-      `Objectif    : ${topic}`,
-      `Équipement  : ${device}`,
-      `Nom         : ${name}`,
-      `Email       : ${email}`,
+      `Besoin          : ${topic}`,
+      `Équipement      : ${device}`,
+      `Nom complet     : ${name}`,
+      `Canal souhaité  : ${channelLabel}`,
+      `Contact         : ${contactValue}`,
       ``,
       `Message :`,
       message,
     ].join("\n");
 
     const html = `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#f4f8f5; padding:28px; color:#0b281b;">
-        <div style="max-width:580px; margin:0 auto; background:#ffffff; border-radius:16px; border:1px solid rgba(11,40,27,0.12); overflow:hidden;">
-          <div style="background:#0b281b; color:#f4f8f5; padding:22px 26px;">
-            <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#e0b854; font-weight:600;">Art Zikr · Onboarding Contact</div>
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#f4f2ea; padding:28px; color:#092418;">
+        <div style="max-width:580px; margin:0 auto; background:#fbfaf5; border-radius:20px; border:1px solid rgba(196,151,50,0.4); overflow:hidden;">
+          <div style="background:#092418; color:#f4f2ea; padding:22px 26px;">
+            <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#dfc06c; font-weight:600;">Art Zikr · Onboarding Contact</div>
             <h2 style="margin:6px 0 0; font-size:20px;">${escapeHtml(topic)}</h2>
           </div>
           <div style="padding:24px 26px; font-size:15px; line-height:1.6;">
             <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
               <tr>
-                <td style="padding:8px 0; color:#4c6e5c; width:130px;"><strong>Nom</strong></td>
+                <td style="padding:8px 0; color:#4b6859; width:140px;"><strong>Nom complet</strong></td>
                 <td style="padding:8px 0;">${escapeHtml(name)}</td>
               </tr>
               <tr>
-                <td style="padding:8px 0; color:#4c6e5c;"><strong>Email</strong></td>
-                <td style="padding:8px 0;"><a href="mailto:${escapeHtml(email)}" style="color:#8c6610;">${escapeHtml(email)}</a></td>
-              </tr>
-              <tr>
-                <td style="padding:8px 0; color:#4c6e5c;"><strong>Équipement</strong></td>
+                <td style="padding:8px 0; color:#4b6859;"><strong>Équipement</strong></td>
                 <td style="padding:8px 0;">${escapeHtml(device)}</td>
               </tr>
               <tr>
-                <td style="padding:8px 0; color:#4c6e5c;"><strong>Langue</strong></td>
+                <td style="padding:8px 0; color:#4b6859;"><strong>Canal préféré</strong></td>
+                <td style="padding:8px 0;">${escapeHtml(channelLabel)}</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0; color:#4b6859;"><strong>Coordonnée</strong></td>
+                <td style="padding:8px 0;"><a href="${escapeHtml(contactHref)}" style="color:#855f10; font-weight:600;">${escapeHtml(contactValue)}</a></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0; color:#4b6859;"><strong>Langue</strong></td>
                 <td style="padding:8px 0;">${escapeHtml(lang.toUpperCase())}</td>
               </tr>
             </table>
-            <div style="background:#f4f8f5; border-left:3px solid #c99a2e; padding:14px 16px; border-radius:8px; white-space:pre-wrap;">${escapeHtml(message)}</div>
+            <div style="background:#ebe7d8; border-left:3px solid #c49732; padding:14px 16px; border-radius:12px; white-space:pre-wrap;">${escapeHtml(message)}</div>
           </div>
         </div>
       </div>
@@ -121,7 +153,7 @@ export async function POST(req: Request) {
     await transporter.sendMail({
       from: `"${fromName}" <${fromAddress}>`,
       to: toAddress,
-      replyTo: `"${name}" <${email}>`,
+      replyTo: channel === "email" ? `"${name}" <${contactValue}>` : undefined,
       subject,
       text,
       html,

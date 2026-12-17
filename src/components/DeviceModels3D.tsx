@@ -10,6 +10,7 @@ import {
   buildGalaxyWatchModel,
   buildIPhoneProModel,
 } from "@/components/three/hardwareBuilders";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 function disposeObject3D(obj: THREE.Object3D) {
   obj.traverse((child) => {
@@ -161,15 +162,14 @@ export function WatchModel3D({
     }
 
     const { renderer, scene, pmrem, envTex } = setup;
-    const camera = new THREE.PerspectiveCamera(
-      33,
-      container.clientWidth / Math.max(container.clientHeight, 1),
-      0.1,
-      100
-    );
-    camera.position.set(0, 0.2, 9.1);
+    const initAspect = container.clientWidth / Math.max(container.clientHeight, 1);
+    const camera = new THREE.PerspectiveCamera(33, initAspect, 0.1, 100);
+    const watchTargetZ = (asp: number) =>
+      Math.max(asp < 0.95 ? 11.2 : 9.8, 5.8 / (0.592 * Math.max(asp, 0.55)));
+    camera.position.set(0, -0.18, watchTargetZ(initAspect));
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, -0.18, 0);
     controls.enableZoom = false;
     controls.enablePan = false;
     controls.enableDamping = true;
@@ -262,7 +262,9 @@ export function WatchModel3D({
       if (!container) return;
       const w = container.clientWidth;
       const h = Math.max(container.clientHeight, 1);
-      camera.aspect = w / h;
+      const asp = w / h;
+      camera.aspect = asp;
+      camera.position.z = watchTargetZ(asp);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     });
@@ -361,10 +363,20 @@ interface PhoneModel3DProps {
 
 export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile(768);
   const [paused, setPaused] = useState(false);
   const [device, setDevice] = useState<"duo" | "iphone" | "android">("duo");
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
+
+  const activeDevice: "duo" | "iphone" | "android" =
+    isMobile && device === "duo" ? "iphone" : device;
+
+  useEffect(() => {
+    if (isMobile && device === "duo") {
+      setDevice("iphone");
+    }
+  }, [isMobile, device]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -378,15 +390,17 @@ export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
     }
 
     const { renderer, scene, pmrem, envTex } = setup;
-    const camera = new THREE.PerspectiveCamera(
-      32,
-      container.clientWidth / Math.max(container.clientHeight, 1),
-      0.1,
-      100
-    );
-    camera.position.set(0, 0.1, device === "duo" ? 9.2 : 7.8);
+    const initAspect = container.clientWidth / Math.max(container.clientHeight, 1);
+    const camera = new THREE.PerspectiveCamera(32, initAspect, 0.1, 100);
+    // Exact frustum fit for 4.83-unit tall phones + floating motion + clear margin above bottom switcher bar
+    const targetZ = (asp: number) =>
+      activeDevice === "duo"
+        ? Math.max(10.8, 6.2 / (0.5735 * Math.max(asp, 0.75)))
+        : Math.max(10.6, 3.4 / (0.5735 * Math.max(asp, 0.5)));
+    camera.position.set(0, -0.22, targetZ(initAspect));
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, -0.22, 0);
     controls.enableZoom = false;
     controls.enablePan = false;
     controls.enableDamping = true;
@@ -422,10 +436,10 @@ export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
       return mat;
     };
 
-    if (device === "iphone" || device === "duo") {
+    if (activeDevice === "iphone" || activeDevice === "duo") {
       const iphoneMat = makeScreenMat("images/iphone-home.png");
       const iphone = buildIPhoneProModel(iphoneMat);
-      if (device === "duo") {
+      if (activeDevice === "duo") {
         iphone.position.set(-1.38, 0.06, 0.16);
         iphone.rotation.y = 0.22;
       } else {
@@ -434,10 +448,10 @@ export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
       stageGroup.add(iphone);
     }
 
-    if (device === "android" || device === "duo") {
+    if (activeDevice === "android" || activeDevice === "duo") {
       const androidMat = makeScreenMat("images/android-s24-home.png");
       const s24 = buildGalaxyS24UltraModel(androidMat);
-      if (device === "duo") {
+      if (activeDevice === "duo") {
         s24.position.set(1.38, -0.06, -0.08);
         s24.rotation.y = -0.24;
       } else {
@@ -450,7 +464,9 @@ export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
       if (!container) return;
       const w = container.clientWidth;
       const h = Math.max(container.clientHeight, 1);
-      camera.aspect = w / h;
+      const asp = w / h;
+      camera.aspect = asp;
+      camera.position.z = targetZ(asp);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     });
@@ -484,7 +500,7 @@ export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [device]);
+  }, [activeDevice]);
 
   return (
     <div className="az-3d-wrap">
@@ -499,23 +515,26 @@ export function PhoneModel3D({ pauseLabel = "Pause 3D" }: PhoneModel3DProps) {
         role="group"
         aria-label="Switch 3D phone model"
       >
+        {!isMobile && (
+          <button
+            type="button"
+            className="az-desktop-only"
+            aria-pressed={activeDevice === "duo"}
+            onClick={() => setDevice("duo")}
+          >
+            iOS + Android
+          </button>
+        )}
         <button
           type="button"
-          aria-pressed={device === "duo"}
-          onClick={() => setDevice("duo")}
-        >
-          iOS + Android
-        </button>
-        <button
-          type="button"
-          aria-pressed={device === "iphone"}
+          aria-pressed={activeDevice === "iphone"}
           onClick={() => setDevice("iphone")}
         >
           iPhone 16 Pro
         </button>
         <button
           type="button"
-          aria-pressed={device === "android"}
+          aria-pressed={activeDevice === "android"}
           onClick={() => setDevice("android")}
         >
           Galaxy S24 Ultra

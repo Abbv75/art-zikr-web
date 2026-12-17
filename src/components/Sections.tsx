@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { PhoneModel3D } from "@/components/DeviceModels3D";
 import { LiveSensorGraph } from "@/components/LiveSensorGraph";
@@ -8,6 +9,8 @@ import { SpotlightPanel } from "@/components/reactbits/SpotlightPanel";
 import { ShinyText } from "@/components/reactbits/ShinyText";
 import { WavesCanvas } from "@/components/reactbits/WavesCanvas";
 import { GoldDustCanvas } from "@/components/reactbits/GoldDustCanvas";
+import { ParallaxLayer, ScrollReveal } from "@/components/ScrollChoreography";
+import { ContactOnboardingInline } from "@/components/ContactOnboardingSection";
 
 export function ZikiriSection() {
   const { t } = useLanguage();
@@ -15,7 +18,7 @@ export function ZikiriSection() {
 
   return (
     <section
-      className="az-sec az-bg-zellige"
+      className="az-sec az-bg-light"
       id="zikiri"
       aria-labelledby="zikiri-h"
     >
@@ -27,30 +30,36 @@ export function ZikiriSection() {
         yGap={36}
       />
       <div className="wrap">
-        <div className="az-sec-head">
-          <div>
-            <div className="az-islamic-divider" lang="ar">
-              تَسْبِيح
+        <ScrollReveal>
+          <div className="az-sec-head">
+            <div>
+              <div className="az-islamic-divider" lang="ar">
+                تَسْبِيح
+              </div>
+              <h2 id="zikiri-h" className="az-h2">
+                {t.zikiri.h2} <span className="accent">{t.zikiri.h2Muted}</span>
+              </h2>
             </div>
-            <h2 id="zikiri-h" className="az-h2">
-              {t.zikiri.h2} <span className="accent">{t.zikiri.h2Muted}</span>
-            </h2>
+            <p className="az-lead">{t.zikiri.lead}</p>
           </div>
-          <p className="az-lead">{t.zikiri.lead}</p>
-        </div>
+        </ScrollReveal>
 
         <div className="az-sensor-grid">
-          <LiveSensorGraph />
+          <ParallaxLayer offsetY={22}>
+            <LiveSensorGraph />
+          </ParallaxLayer>
 
           <div className="az-spec-list">
             {t.zikiri.cards.map((card, idx) => (
-              <div className="az-spec-row" key={card.title}>
-                <span className="az-spec-row__num">{metrics[idx]}</span>
-                <div>
-                  <h3>{card.title}</h3>
-                  <p>{card.body}</p>
+              <ScrollReveal key={card.title} delay={idx * 0.06} y={16}>
+                <div className="az-spec-row">
+                  <span className="az-spec-row__num">{metrics[idx]}</span>
+                  <div>
+                    <h3>{card.title}</h3>
+                    <p>{card.body}</p>
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -64,7 +73,7 @@ export function WatchesSection() {
 
   return (
     <section
-      className="az-sec az-bg-sand-grain"
+      className="az-sec az-bg-sand"
       id="montres"
       aria-labelledby="montres-h"
     >
@@ -78,28 +87,32 @@ export function WatchesSection() {
         yGap={28}
       />
       <div className="wrap">
-        <div className="az-sec-head">
-          <div>
-            <div className="az-islamic-divider" lang="ar">
-              مَوَاقِيتُ الصَّلَاةِ
+        <ScrollReveal>
+          <div className="az-sec-head">
+            <div>
+              <div className="az-islamic-divider" lang="ar">
+                مَوَاقِيتُ الصَّلَاةِ
+              </div>
+              <h2 id="montres-h" className="az-h2">
+                {t.watches.h2} <span className="accent">{t.watches.h2Muted}</span>
+              </h2>
             </div>
-            <h2 id="montres-h" className="az-h2">
-              {t.watches.h2} <span className="accent">{t.watches.h2Muted}</span>
-            </h2>
+            <p className="az-lead">{t.watches.lead}</p>
           </div>
-          <p className="az-lead">{t.watches.lead}</p>
-        </div>
+        </ScrollReveal>
 
-        <div className="az-phones-stage">
+        <ParallaxLayer offsetY={28} scaleRange={[0.96, 1.02]} className="az-phones-stage">
           <PhoneModel3D pauseLabel={t.hero.pauseLabel} />
-        </div>
+        </ParallaxLayer>
 
         <div className="az-pillars">
-          {t.watches.features.map((feat) => (
-            <div className="az-pillar" key={feat.title}>
-              <h3>{feat.title}</h3>
-              <p>{feat.body}</p>
-            </div>
+          {t.watches.features.map((feat, idx) => (
+            <ScrollReveal key={feat.title} delay={idx * 0.08} y={18}>
+              <div className="az-pillar">
+                <h3>{feat.title}</h3>
+                <p>{feat.body}</p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
@@ -199,7 +212,7 @@ export function DownloadSection() {
 
   return (
     <section
-      className="az-sec az-bg-zellige"
+      className="az-sec az-bg-light"
       id="telecharger"
       aria-labelledby="telecharger-h"
     >
@@ -303,23 +316,25 @@ export function DownloadSection() {
 
         <div className="az-steps">
           {extra.steps.map((step, idx) => (
-            <div className="az-step" key={step.title}>
-              <div className="az-step__head">
-                <span className="az-step__num">0{idx + 1}</span>
-                <h4>{step.title}</h4>
+            <ScrollReveal key={step.title} delay={idx * 0.08} y={14}>
+              <div className="az-step">
+                <div className="az-step__head">
+                  <span className="az-step__num">0{idx + 1}</span>
+                  <h4>{step.title}</h4>
+                </div>
+                <p>{step.desc}</p>
+                {step.adb && (
+                  <button
+                    type="button"
+                    className="az-adb-chip"
+                    onClick={handleCopyAdb}
+                  >
+                    <span>{adbCmd}</span>
+                    <span>{copied ? extra.copied : extra.copy}</span>
+                  </button>
+                )}
               </div>
-              <p>{step.desc}</p>
-              {step.adb && (
-                <button
-                  type="button"
-                  className="az-adb-chip"
-                  onClick={handleCopyAdb}
-                >
-                  <span>{adbCmd}</span>
-                  <span>{copied ? extra.copied : extra.copy}</span>
-                </button>
-              )}
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 
@@ -339,12 +354,12 @@ export function DownloadSection() {
   );
 }
 
-export function FaqSection({ onOpenContact }: { onOpenContact: () => void }) {
+export function FaqSection() {
   const { t } = useLanguage();
 
   return (
     <section
-      className="az-sec az-bg-sand-grain"
+      className="az-sec az-bg-sand"
       id="faq"
       aria-labelledby="faq-h"
     >
@@ -359,38 +374,24 @@ export function FaqSection({ onOpenContact }: { onOpenContact: () => void }) {
       />
       <div className="wrap">
         <div className="az-faq-grid">
-          <div style={{ display: "grid", gap: "16px" }}>
-            <h2 id="faq-h" className="az-h2">
-              {t.faq.h2}
-            </h2>
-            <p className="az-lead">{t.faq.lead}</p>
-            <div>
-              <button
-                type="button"
-                className="az-btn az-btn--gold"
-                onClick={onOpenContact}
-              >
-                {t.faq.contactLink}
-                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                  <path
-                    d="M2.5 7h9M7.5 3l4 4-4 4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
+          <div className="az-faq-left">
+            <div style={{ display: "grid", gap: "10px" }}>
+              <h2 id="faq-h" className="az-h2">
+                {t.faq.h2}
+              </h2>
+              <p className="az-lead">{t.faq.lead}</p>
             </div>
+            <ContactOnboardingInline />
           </div>
 
           <div>
-            {t.faq.items.map((item) => (
-              <div className="az-faq-item" key={item.q}>
-                <h3>{item.q}</h3>
-                <p>{item.a}</p>
-              </div>
+            {t.faq.items.map((item, idx) => (
+              <ScrollReveal key={item.q} delay={idx * 0.05} y={14}>
+                <div className="az-faq-item">
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -399,12 +400,18 @@ export function FaqSection({ onOpenContact }: { onOpenContact: () => void }) {
   );
 }
 
-export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) {
-  const { t } = useLanguage();
+export function FooterClosing() {
+  const { t, lang } = useLanguage();
+  const privacyLabel =
+    lang === "ar"
+      ? "سياسة الخصوصية"
+      : lang === "en"
+        ? "Privacy Policy"
+        : "Politique de confidentialité";
 
   return (
     <footer
-      className="az-footer az-bg-zellige-dark"
+      className="az-footer az-bg-emerald"
       id="contact"
       aria-labelledby="close-h"
     >
@@ -419,7 +426,7 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
               {t.close.sub}
             </p>
           </div>
-          <a className="az-btn az-btn--gold az-btn--lg" href="#telecharger">
+          <a className="az-btn az-btn--gold az-btn--lg" href="/#telecharger">
             {t.close.cta}
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <path
@@ -435,21 +442,21 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
         </div>
 
         <div className="az-footer__cols">
-          <div style={{ display: "grid", gap: "14px", alignContent: "start" }}>
-            <a
+          <div className="az-footer__brand" style={{ display: "grid", gap: "14px", alignContent: "start" }}>
+            <Link
               className="az-brand"
-              href="#top"
+              href="/"
               style={{ color: "var(--ink-on-dark)" }}
             >
               <img
                 className="az-brand__logo"
-                src="images/logo.png"
+                src="/images/logo.png"
                 alt=""
                 width={32}
                 height={32}
               />
               <span>Art Zikr</span>
-            </a>
+            </Link>
             <p
               style={{
                 margin: 0,
@@ -465,14 +472,14 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
           <div className="az-footer__col">
             <h3>{t.footer.colProduct}</h3>
             <ul>
-              <li>
-                <a href="#apercu">{t.nav.overview}</a>
+              <li className="az-desktop-only">
+                <a href="/#apercu">{t.nav.overview}</a>
               </li>
               <li>
-                <a href="#zikiri">{t.nav.zikiri}</a>
+                <a href="/#zikiri">{t.nav.zikiri}</a>
               </li>
               <li>
-                <a href="#montres">{t.nav.watches}</a>
+                <a href="/#montres">{t.nav.watches}</a>
               </li>
             </ul>
           </div>
@@ -482,7 +489,7 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
             <ul>
               {t.footer.platformsList.map((p) => (
                 <li key={p}>
-                  <a href="#telecharger">{p}</a>
+                  <a href="/#telecharger">{p}</a>
                 </li>
               ))}
             </ul>
@@ -492,10 +499,13 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
             <h3>{t.footer.colResources}</h3>
             <ul>
               <li>
-                <a href="#faq">{t.nav.faq}</a>
+                <a href="/#faq">{t.nav.faq}</a>
               </li>
               <li>
-                <a href="#telecharger">{t.nav.download}</a>
+                <a href="/#telecharger">{t.nav.download}</a>
+              </li>
+              <li>
+                <Link href="/privacy">{privacyLabel}</Link>
               </li>
             </ul>
           </div>
@@ -504,21 +514,15 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
             <h3>{t.footer.colContact}</h3>
             <ul>
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenContact}
+                <a
+                  href="/#contact-equipe"
                   style={{
-                    border: 0,
-                    background: "transparent",
-                    padding: 0,
                     color: "var(--gold-bright)",
-                    fontSize: "14.5px",
                     fontWeight: 600,
-                    cursor: "pointer",
                   }}
                 >
                   {t.faq.contactLink}
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -526,7 +530,11 @@ export function FooterClosing({ onOpenContact }: { onOpenContact: () => void }) 
 
         <div className="az-footer__bottom">
           <span>{t.footer.copyright}</span>
-          <span>FR · EN · العربية</span>
+          <div className="az-footer__legal">
+            <Link href="/privacy">{privacyLabel}</Link>
+            <span aria-hidden="true">·</span>
+            <span>FR · EN · العربية</span>
+          </div>
         </div>
       </div>
     </footer>
