@@ -1,0 +1,1600 @@
+:root {
+  /* Islamic Sand, Botanical Emerald & Matte Gold Palette — 100% Flat UI */
+  --bg: #f4f2ea;
+  --bg-soft: #ebe7d8;
+  --bg-sage: #e6ece5;
+  --surface: #fbfaf5;
+  --forest: #092418;
+  --forest-2: #0f3323;
+  --forest-3: #164430;
+  --ink: #092418;
+  --ink-2: #284738;
+  --ink-muted: #4b6859;
+  --ink-on-dark: #f4f2ea;
+  --ink-on-dark-muted: #b2c8bc;
+  --gold: #c49732;
+  --gold-hover: #b28624;
+  --gold-bright: #dfc06c;
+  --gold-deep: #855f10;
+  --gold-ink: #092418;
+  --line: rgba(9, 36, 24, 0.14);
+  --line-dark: rgba(223, 192, 108, 0.22);
+  --line-gold: rgba(196, 151, 50, 0.45);
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-arabic: "Amiri", "IBM Plex Sans Arabic", serif;
+  --font-kufi: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --wrap: min(1320px, calc(100vw - 80px));
+}
+
+[dir="rtl"] {
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.62;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   ISLAMIC GEOMETRIC LATTICE, SAND & GOLD GRAIN TEXTURES
+   ========================================================= */
+.az-bg-zellige {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23855f10' stroke-opacity='0.075' stroke-width='0.9'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M0 48h14M82 48h14M48 0v14M48 82v14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.az-bg-zellige-dark {
+  background-color: var(--forest);
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(223, 192, 108, 0.24) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 38% 68%, rgba(223, 192, 108, 0.2) 0.9px, transparent 1.3px),
+    radial-gradient(circle at 72% 18%, rgba(223, 192, 108, 0.22) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 86% 76%, rgba(223, 192, 108, 0.18) 1px, transparent 1.4px),
+    radial-gradient(circle at 54% 42%, rgba(223, 192, 108, 0.16) 0.7px, transparent 1.1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23dfc06c' stroke-opacity='0.09' stroke-width='0.85'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px, 210px 210px, 180px 180px, 240px 240px, 140px 140px, 96px 96px;
+}
+
+/* Fine sand & gold-dust grain texture for light warm-sand sections */
+.az-bg-sand-grain {
+  background-color: var(--bg-soft);
+  background-image:
+    radial-gradient(circle at 18% 30%, rgba(196, 151, 50, 0.22) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 64% 18%, rgba(133, 95, 16, 0.18) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 82% 72%, rgba(196, 151, 50, 0.2) 0.9px, transparent 1.3px),
+    radial-gradient(circle at 32% 84%, rgba(9, 36, 24, 0.1) 0.7px, transparent 1.1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' viewBox='0 0 320 120'%3E%3Cg fill='none' stroke='%23c49732' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M0 32 Q80 12 160 32 T320 32'/%3E%3Cpath d='M0 64 Q80 44 160 64 T320 64'/%3E%3Cpath d='M0 96 Q80 76 160 96 T320 96'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 150px 150px, 190px 190px, 170px 170px, 130px 130px, 320px 120px;
+}
+
+.az-arabic-script {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: var(--gold-deep);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.az-sec--forest .az-arabic-script,
+.az-footer .az-arabic-script {
+  color: var(--gold-bright);
+}
+
+.az-islamic-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--gold-deep);
+  font-family: var(--font-arabic);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.az-islamic-divider::before,
+.az-islamic-divider::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.az-sec--forest .az-islamic-divider {
+  color: var(--gold-bright);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--forest);
+  color: var(--ink-on-dark);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* =========================================================
+   FLAT ARCHITECTURAL NAVIGATION
+   ========================================================= */
+.az-nav {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 100;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  background: rgba(244, 242, 234, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.az-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.az-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.az-brand__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--line-gold);
+}
+
+.az-brand__ar {
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-deep);
+  margin-inline-start: 4px;
+}
+
+.az-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.az-nav__links a {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.16s ease;
+}
+
+.az-nav__links a:hover {
+  color: var(--gold-deep);
+}
+
+.az-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Flat language switcher */
+.az-lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+
+.az-lang__btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.az-lang__btn[aria-pressed="true"] {
+  color: var(--ink-on-dark);
+}
+
+.az-lang__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--forest);
+  z-index: 0;
+}
+
+.az-lang__text {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   100% FLAT ARCHITECTURAL BUTTONS (ZERO 3D, ZERO SHADOW)
+   ========================================================= */
+.az-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.az-btn--gold {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold-hover);
+}
+
+.az-btn--gold:hover {
+  background: var(--gold-hover);
+}
+
+.az-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.az-btn--ghost:hover {
+  background: var(--bg-soft);
+  border-color: var(--gold);
+}
+
+.az-btn--ghost-dark {
+  background: transparent;
+  color: var(--ink-on-dark);
+  border-color: var(--line-dark);
+}
+
+.az-btn--ghost-dark:hover {
+  background: rgba(223, 192, 108, 0.1);
+  border-color: var(--gold-bright);
+}
+
+.az-btn--lg {
+  height: 52px;
+  padding: 0 28px;
+  font-size: 15.5px;
+}
+
+/* =========================================================
+   ACT I: ISLAMIC SAND & GOLD HERO (ONLY THREE.JS IS 3D)
+   ========================================================= */
+.az-hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: 96px;
+  padding-bottom: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 28%, rgba(196, 151, 50, 0.24) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 76% 64%, rgba(196, 151, 50, 0.22) 0.9px, transparent 1.3px),
+    radial-gradient(circle at 46% 80%, rgba(133, 95, 16, 0.18) 0.8px, transparent 1.2px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23855f10' stroke-opacity='0.065' stroke-width='0.85'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px, 220px 220px, 160px 160px, 96px 96px;
+  overflow: hidden;
+}
+
+.az-sand-dunes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.az-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+}
+
+.az-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.az-hero__ar {
+  font-family: var(--font-arabic);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold-deep);
+  line-height: 1.25;
+  direction: rtl;
+  text-align: left;
+}
+
+[dir="rtl"] .az-hero__ar {
+  text-align: right;
+}
+
+.az-hero__h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(46px, 5.6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.az-hero__lead {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(16.5px, 1.3vw, 18.5px);
+  line-height: 1.65;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.az-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.az-hero .az-btn--ghost {
+  background: rgba(251, 250, 245, 0.78);
+  border-color: rgba(9, 36, 24, 0.26);
+  color: var(--ink);
+}
+
+.az-hero .az-btn--ghost:hover {
+  background: var(--surface);
+  border-color: var(--gold);
+}
+
+.az-hero__stage {
+  position: relative;
+  height: min(630px, 70svh);
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sacred 8-point Rub el Hizb geometric star behind the Three.js watch */
+.az-compass-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.az-compass-bg svg {
+  width: min(500px, 90%);
+  height: auto;
+  opacity: 0.52;
+}
+
+.az-hero__facts {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-gold);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.az-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.az-fact__val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.az-fact__lbl {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* =========================================================
+   FLAT CONTROLS OVER THREE.JS CANVASES
+   ========================================================= */
+.az-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.az-3d-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.az-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.az-3d-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line-gold);
+}
+
+.az-3d-bar--dark {
+  background: var(--forest);
+  border-color: var(--line-dark);
+}
+
+.az-3d-bar button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.az-3d-bar--dark button {
+  color: var(--ink-on-dark-muted);
+}
+
+.az-3d-bar button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.az-3d-pause {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.az-3d-pause--dark {
+  background: var(--forest-2);
+  border-color: var(--line-dark);
+  color: var(--ink-on-dark);
+}
+
+.az-3d-hint {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.az-3d-hint--dark {
+  color: var(--gold-bright);
+}
+
+/* =========================================================
+   SECTIONS — FLAT ARCHITECTURAL RHYTHM
+   ========================================================= */
+.az-sec {
+  position: relative;
+  padding: 108px 0;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.az-sec--forest {
+  color: var(--ink-on-dark);
+  border-top: 1px solid var(--line-gold);
+  border-bottom: 1px solid var(--line-gold);
+}
+
+.az-sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 52px;
+}
+
+.az-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 3.8vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.az-h2 .accent {
+  color: var(--gold-deep);
+}
+
+.az-sec--forest .az-h2 .accent {
+  color: var(--gold-bright);
+}
+
+.az-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.az-sec--forest .az-lead {
+  color: var(--ink-on-dark-muted);
+}
+
+/* =========================================================
+   ACT II: EMERALD & GOLD GRAIN INTERACTIVE LAB (FLAT PANELS)
+   ========================================================= */
+.az-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.az-lab__watch {
+  position: relative;
+  min-height: 480px;
+  border-radius: var(--radius-md);
+  background: var(--forest-2);
+  border: 1px solid var(--line-dark);
+  overflow: hidden;
+}
+
+.az-lab__console {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 32px;
+  border-radius: var(--radius-md);
+  background: var(--forest-2);
+  border: 1px solid var(--line-dark);
+}
+
+.az-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  border: 1px solid var(--line-dark);
+  width: fit-content;
+}
+
+.az-tabs button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--ink-on-dark-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.az-tabs button[aria-pressed="true"] {
+  color: var(--gold-ink);
+}
+
+.az-tabs__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--gold-bright);
+  z-index: 0;
+}
+
+.az-counter-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.az-counter-big {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.az-phrase-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.az-phrase-ar {
+  font-family: var(--font-arabic);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+
+.az-phrase {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+}
+
+.az-slider {
+  display: grid;
+  gap: 8px;
+}
+
+.az-slider label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--ink-on-dark-muted);
+}
+
+.az-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold-bright);
+}
+
+.az-sync-feed {
+  border-top: 1px solid var(--line-dark);
+  padding-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.az-sync-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  border: 1px solid rgba(223, 192, 108, 0.14);
+  font-size: 14px;
+}
+
+.az-sync-item span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold-bright);
+}
+
+/* =========================================================
+   ACT III: LIVE SENSOR OSCILLOSCOPE & SPECS (FLAT)
+   ========================================================= */
+.az-sensor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.az-wave-card {
+  padding: 32px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line-gold);
+}
+
+.az-wave-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold-deep);
+}
+
+.az-spec-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.az-spec-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.az-spec-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.az-spec-row__num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--gold-deep);
+  padding-top: 3px;
+}
+
+.az-spec-row h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.az-spec-row p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* =========================================================
+   ACT IV: 3D IPHONE & GALAXY S24 ULTRA SHOWCASE
+   ========================================================= */
+.az-phones-stage {
+  position: relative;
+  height: 550px;
+  margin-bottom: 44px;
+}
+
+.az-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line-gold);
+}
+
+.az-pillar h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.az-pillar p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* =========================================================
+   ACT V: FLAT ARCHITECTURAL DOWNLOAD & FAQ
+   ========================================================= */
+.az-dl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.az-dl-card {
+  position: relative;
+  padding: 34px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line-gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  transition: border-color 0.16s ease;
+}
+
+.az-dl-card:hover {
+  border-color: var(--gold);
+}
+
+.az-dl-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.az-dl-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--bg-soft);
+  color: var(--forest);
+  border: 1px solid var(--line);
+}
+
+.az-dl-card__meta {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-deep);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-gold);
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+}
+
+.az-dl-card h3 {
+  margin: 16px 0 10px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.az-dl-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.az-dl-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.az-dl-spec {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.az-dl-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.az-dl-card__req {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Deep Emerald flat card variant */
+.az-dl-card--forest {
+  background-color: var(--forest);
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(223, 192, 108, 0.2) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 78% 68%, rgba(223, 192, 108, 0.18) 0.9px, transparent 1.3px);
+  background-size: 140px 140px, 180px 180px;
+  color: var(--ink-on-dark);
+  border-color: var(--line-gold);
+}
+
+.az-dl-card--forest .az-dl-card__icon {
+  background: var(--forest-2);
+  color: var(--gold-bright);
+  border-color: var(--line-dark);
+}
+
+.az-dl-card--forest .az-dl-card__meta {
+  color: var(--gold-bright);
+  background: var(--forest-2);
+  border-color: var(--line-dark);
+}
+
+.az-dl-card--forest h3 {
+  color: var(--ink-on-dark);
+}
+
+.az-dl-card--forest p {
+  color: #cfe0d6;
+}
+
+.az-dl-card--forest .az-dl-spec {
+  background: var(--forest-2);
+  color: #dbe8e0;
+  border-color: var(--line-dark);
+}
+
+.az-dl-card--forest .az-dl-card__foot {
+  border-top-color: var(--line-dark);
+}
+
+.az-dl-card--forest .az-dl-card__req {
+  color: #a9c4b4;
+}
+
+/* Flat 3-Step Installation Strip */
+.az-steps {
+  margin-top: 24px;
+  padding: 26px 30px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.az-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.az-step__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.az-step__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-deep);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-gold);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.az-step h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.az-step p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.az-adb-chip {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  color: var(--ink-on-dark);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border: 1px solid var(--line-gold);
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.az-adb-chip span:last-child {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Upcoming Stores Bar */
+.az-stores-bar {
+  margin-top: 16px;
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.az-stores-bar__text {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.az-stores-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.az-store-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.az-store-pill em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-deep);
+}
+
+.az-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.az-faq-item {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.az-faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.az-faq-item h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.az-faq-item p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* =========================================================
+   ACT VI: ISLAMIC ARCHITECTURAL FOOTER
+   ========================================================= */
+.az-footer {
+  position: relative;
+  overflow: hidden;
+  color: var(--ink-on-dark);
+  padding: 96px 0 48px;
+  border-top: 1px solid var(--line-gold);
+}
+
+.az-footer__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.az-footer__cols {
+  display: grid;
+  grid-template-columns: 1.8fr repeat(4, 1fr);
+  gap: 32px;
+  padding: 48px 0;
+}
+
+.az-footer__col h3 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.az-footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.az-footer__col a {
+  font-size: 14.5px;
+  color: var(--ink-on-dark-muted);
+  transition: color 0.16s ease;
+}
+
+.az-footer__col a:hover {
+  color: var(--ink-on-dark);
+}
+
+.az-footer__bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ink-on-dark-muted);
+}
+
+/* =========================================================
+   FLAT INTERACTIVE CONTACT ONBOARDING MODAL
+   ========================================================= */
+.az-onb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(9, 36, 24, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.az-onb-panel {
+  width: min(640px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--line-gold);
+}
+
+.az-onb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px 16px;
+}
+
+.az-onb-head > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.az-onb-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.az-onb-step {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-deep);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-gold);
+  padding: 2px 9px;
+  border-radius: 4px;
+}
+
+.az-onb-close {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.az-onb-progress {
+  height: 2px;
+  background: var(--line);
+  width: 100%;
+}
+
+.az-onb-progress__fill {
+  height: 100%;
+  background: var(--gold);
+}
+
+.az-onb-body {
+  padding: 28px 26px 30px;
+}
+
+.az-onb-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.az-onb-sub {
+  margin: 0 0 22px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.az-onb-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.az-onb-choice {
+  text-align: start;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  display: grid;
+  gap: 5px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.az-onb-choice:hover {
+  border-color: var(--gold);
+  background: var(--bg-soft);
+}
+
+.az-onb-choice.is-selected {
+  border-color: var(--gold);
+  background: var(--bg-soft);
+}
+
+.az-onb-choice strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.az-onb-choice span {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.az-onb-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.az-onb-summary button {
+  border: 1px solid var(--line-gold);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.az-onb-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.az-onb-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.az-field {
+  display: grid;
+  gap: 6px;
+}
+
+.az-field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.az-field input,
+.az-field textarea {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.az-field input:focus,
+.az-field textarea:focus {
+  border-color: var(--gold);
+}
+
+.az-onb-error {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #9e2222;
+}
+
+.az-onb-foot {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.az-onb-done {
+  text-align: center;
+  padding: 20px 10px 8px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.az-onb-check {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+  color: var(--forest);
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================
+   REACT BITS — FLAT GOLD SHIMMER & SPOTLIGHT UTILITIES
+   ========================================================= */
+.rb-shiny {
+  display: inline-block;
+  color: #6d4c08;
+  background-image: linear-gradient(
+    115deg,
+    #6d4c08 0%,
+    #6d4c08 38%,
+    #d4a63a 50%,
+    #6d4c08 62%,
+    #6d4c08 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rbShinySweep 5s linear infinite;
+}
+
+.rb-shiny--dark {
+  color: var(--gold-bright);
+  background-image: linear-gradient(
+    115deg,
+    #c49732 0%,
+    #c49732 38%,
+    #fff1c2 50%,
+    #c49732 62%,
+    #c49732 100%
+  );
+}
+
+@keyframes rbShinySweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-shiny {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.rb-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spot-op, 0);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgba(196, 151, 50, 0.14)),
+    transparent 70%
+  );
+}
+
+.rb-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  :root {
+    --wrap: min(100vw - 48px, 960px);
+  }
+  .az-nav__links {
+    display: none;
+  }
+  .az-hero__grid,
+  .az-sec-head,
+  .az-lab,
+  .az-sensor-grid,
+  .az-dl-grid,
+  .az-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .az-pillars,
+  .az-steps {
+    grid-template-columns: 1fr;
+  }
+  .az-hero__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .az-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --wrap: calc(100vw - 32px);
+  }
+  .az-sec {
+    padding: 72px 0;
+  }
+  .az-hero__stage {
+    height: 410px;
+    min-height: 410px;
+  }
+  .az-phones-stage {
+    height: 440px;
+  }
+  .az-spec-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .az-onb-choices,
+  .az-onb-row,
+  .az-footer__cols {
+    grid-template-columns: 1fr;
+  }
+}

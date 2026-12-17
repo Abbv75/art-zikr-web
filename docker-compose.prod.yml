@@ -1,0 +1,21 @@
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: art_zikr_website
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - proxy_net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.art-zikr-website.rule=Host(`art-zikr.chauffy-mali.com`)"
+      - "traefik.http.routers.art-zikr-website.entrypoints=websecure"
+      - "traefik.http.routers.art-zikr-website.tls.certresolver=letsencrypt"
+      - "traefik.http.services.art-zikr-website.loadbalancer.server.port=3000"
+
+networks:
+  proxy_net:
+    external: true
